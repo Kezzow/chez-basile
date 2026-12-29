@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chez Basile pizzeria</title>
+<meta name="claude:search" content="Site web d'une pizzeria de quartier fictive, Chez Basile. On fait tourner une grande pizza à huit parts pour choisir au hasard, on parcourt la carte, on compose sa propre pizza et on prépare un ticket de commande à lire au téléphone. Style illustré et joyeux en rouge tomate, rose mortadelle et jaune fromage, avec beaucoup d'animations. Pizza restaurant website, landing page.">
+<meta name="description" content="Chez Basile, pizzeria de quartier : pizzas au feu de bois, sur place ou à emporter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C28 9 28 24 16 30 4 24 4 9 16 2Z' fill='%233FA146'/%3E%3Ccircle cx='12' cy='16' r='2' fill='%23fff'/%3E%3Ccircle cx='20' cy='16' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Basile, la mascotte -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="basile" viewBox="0 0 120 150">
+    <path d="M60 30C104 52 106 116 60 146 14 116 16 52 60 30Z" fill="#3FA146"/>
+    <path d="M60 30C104 52 106 116 60 146Z" fill="#2F8A3B"/>
+    <path d="M60 44V138M60 122l-22-14M60 122l22-14" stroke="#8FD07A" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M38 40c-16-2-18-24-2-26 4-14 24-16 30-6 12-6 26 4 20 18 6 10-4 16-10 15l-2 9H40Z" fill="#fff"/>
+    <path d="M40 42h35" stroke="#F3C6CD" stroke-width="3" stroke-linecap="round"/>
+    <g class="blink">
+      <circle cx="45" cy="74" r="11" fill="#fff"/><circle cx="75" cy="74" r="11" fill="#fff"/>
+      <g class="pupils"><circle cx="45" cy="74" r="5.5" fill="#35080F"/><circle cx="75" cy="74" r="5.5" fill="#35080F"/></g>
+    </g>
+    <path d="M60 92c-6-7-18-6-22 1-3 5-9 5-12 2 2 11 22 14 34 4 12 10 32 7 34-4-3 3-9 3-12-2-4-7-16-8-22-1Z" fill="#35080F"/>
+    <path d="M50 108q10 9 20 0" stroke="#35080F" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Chez Basile, retour en haut"><svg aria-hidden="true"><use href="#basile"/></svg><span>Chez Basile</span></a>
+  <nav aria-label="Menu principal">
+    <a href="#carte">La carte</a>
+    <a href="#compose">Compose la tienne</a>
+    <a href="#cuisine">En cuisine</a>
+    <a href="#infos">Nous trouver</a>
+  </nav>
+  <button class="cart" id="cartBtn" type="button"><span>Ma commande</span><b id="cartN">0</b></button>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="cloth" aria-hidden="true" id="cloth"></div>
+  <div class="say">
+    <h1 id="h1">La pizza du coin de la rue</h1>
+    <p>Pâte maison, feu de bois et patron bavard. Sur place si tu trouves une chaise, à emporter si tu as faim maintenant.</p>
+    <div class="ctas">
+      <button class="btn cheese" id="spin" type="button">Fais tourner la pizza</button>
+      <a class="btn line" href="#carte">Voir la carte</a>
+    </div>
+    <div class="talk">
+      <svg class="masc" aria-hidden="true"><use href="#basile"/></svg>
+      <div class="bubble" id="pick" aria-live="polite">
+        <strong>Tu hésites encore ?</strong>
+        <span>Fais tourner la pizza, elle choisit pour toi.</span>
+      </div>
+    </div>
+  </div>
+  <div class="wheel" id="wheel" role="img" aria-label="Une grande pizza dont les huit parts sont huit pizzas différentes de la carte">
+    <div class="plate"></div>
+    <div class="turn" id="turn"><svg class="strings" viewBox="-100 -100 200 200" aria-hidden="true"><g id="strings"></g></svg></div>
+    <div class="shine"></div>
+  </div>
+</section>
+
+<section class="menu" id="carte">
+  <svg class="drip" aria-hidden="true" data-seed="5"><path fill="#DB2C18"/></svg>
+  <div class="in">
+    <div class="head">
+      <h2>La carte</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Filtrer les pizzas">
+        <button type="button" aria-pressed="true" data-f="all">Toutes</button>
+        <button type="button" aria-pressed="false" data-f="tomate">Base tomate</button>
+        <button type="button" aria-pressed="false" data-f="creme">Base crème</button>
+        <button type="button" aria-pressed="false" data-f="vege">Végé</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="side">
+      <h3>Et avec ça ?</h3>
+      <ul id="extras"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="compose">
+  <div class="in two">
+    <div class="board"><div class="wood"></div><canvas id="mine" width="900" height="900" role="img" aria-label="Aperçu de ta pizza"></canvas></div>
+    <div class="make">
+      <h2>Compose la tienne</h2>
+      <p>8 € la pizza nue, puis chaque ingrédient s’ajoute. Clique, ça tombe dessus.</p>
+      <div class="tabs base" id="base" role="group" aria-label="Choisir la base">
+        <button type="button" aria-pressed="true" data-b="tomate">Sauce tomate</button>
+        <button type="button" aria-pressed="false" data-b="creme">Crème</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Choisir les ingrédients"></div>
+      <div class="talk">
+        <svg class="masc" aria-hidden="true"><use href="#basile"/></svg>
+        <div class="bubble" id="opinion" aria-live="polite"></div>
+      </div>
+      <div class="sum">
+        <div><strong id="myName"></strong><span id="myPrice"></span></div>
+        <button class="btn red" id="addMine" type="button">Je la prends</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="cuisine">
+  <svg class="drip" aria-hidden="true" data-seed="21"><path fill="#FFC72E"/></svg>
+  <div class="in two">
+    <div class="stage"><div class="flames" id="flames" aria-hidden="true"></div><canvas id="cook" width="800" height="800" role="img" aria-label="Une pizza qui se prépare, de la boule de pâte à la cuisson"></canvas></div>
+    <div class="steps" id="steps">
+      <article><h2>La pâte dort deux nuits</h2><p>Farine, eau, sel, un peu de levure et 48 heures au frais. On l’étale à la main, alors non, elle n’est jamais parfaitement ronde.</p></article>
+      <article><h2>La sauce part du centre</h2><p>Des tomates, du sel, de l’huile d’olive. Un coup de louche en escargot, et on s’arrête avant le bord pour que la croûte gonfle.</p></article>
+      <article><h2>La mozza, on ne la pèse pas</h2><p>Une poignée, puis encore un peu. Le reste suit : champignons coupés le matin, chorizo, olives, et le basilic tout à la fin.</p></article>
+      <article><h2>Deux minutes dans les flammes</h2><p>Le four à bois monte à 400 degrés. Un demi-tour à la pelle, le fromage fait des bulles, les bords tachent. C’est prêt.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="infos">
+  <div class="in">
+    <div class="where">
+      <h2>Passe nous voir</h2>
+      <p class="now" id="now"></p>
+      <p class="addr">14 rue du Four<br>Saint-Aubin</p>
+      <p><a class="tel" href="tel:+33465712345">04 65 71 23 45</a></p>
+      <p>Pas de réservation en ligne : tu appelles, on te garde une table. Les chiens sont les bienvenus, ils ont droit aux croûtes.</p>
+    </div>
+    <dl class="hours" id="hours"></dl>
+  </div>
+
+  <svg class="street" id="street" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La devanture de la pizzeria, avec Basile qui lance une pâte derrière la vitrine et un scooter qui passe">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#FFC6CE"/><stop offset="1" stop-color="#FFE3C2"/></linearGradient>
+      <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#FFE58F"/><stop offset="1" stop-color="#FFB93A"/></linearGradient>
+      <pattern id="awn" width="72" height="90" patternUnits="userSpaceOnUse" x="420"><path d="M0 0h36v64a18 18 0 0 1-36 0Z" fill="#fff"/><path d="M36 0h36v64a18 18 0 0 1-36 0Z" fill="#DB2C18"/></pattern>
+      <clipPath id="vit"><rect x="462" y="318" width="330" height="142" rx="6"/></clipPath>
+    </defs>
+    <rect width="1440" height="540" fill="url(#sky)"/>
+    <circle cx="1150" cy="196" r="82" fill="#FFF1C4"/>
+    <path d="M0 330l60-44 60 44v-60h90v-40h30v40h40l70-52 70 52v230H0ZM1440 300l-70-50-70 50v-44h-110v-46h-26v46h-50l-60 40v204h386Z" fill="#FFAEBB"/>
+    <g id="houses">
+      <path d="M40 500V250l95-70 95 70v250Z" fill="#F58A9C"/><path d="M135 180l95 70v250h-95Z" fill="#E87389"/>
+      <path d="M230 500V214h190v286Z" fill="#FFD3B0"/><path d="M220 214h210v-22H220Z" fill="#E8906F"/>
+      <path d="M1022 500V240h170v260Z" fill="#F58A9C"/><path d="M1012 240h190v-22h-190Z" fill="#CF5A74"/>
+      <path d="M1192 500V200l100-64 100 64v300Z" fill="#FFD3B0"/><path d="M1292 136l100 64v300h-100Z" fill="#F7BE97"/>
+      <g fill="#8E3048"><rect x="72" y="282" width="40" height="58" rx="20"/><rect x="158" y="282" width="40" height="58" rx="20"/><rect x="72" y="380" width="40" height="58" rx="20"/><rect x="1058" y="280" width="38" height="56" rx="4"/><rect x="1122" y="280" width="38" height="56" rx="4"/></g>
+      <g fill="#FFF1C4"><rect x="158" y="380" width="40" height="58" rx="20"/><rect x="262" y="250" width="42" height="60" rx="4"/><rect x="1226" y="236" width="40" height="60" rx="20"/><rect x="1318" y="330" width="40" height="60" rx="20"/></g>
+      <g fill="#A5573F"><rect x="346" y="250" width="42" height="60" rx="4"/><rect x="262" y="350" width="42" height="60" rx="4"/><rect x="346" y="350" width="42" height="60" rx="4"/><rect x="1318" y="236" width="40" height="60" rx="20"/><rect x="1226" y="330" width="40" height="60" rx="20"/></g>
+    </g>
+    <g class="smoke" fill="#fff"><circle cx="884" cy="40" r="15"/><circle cx="884" cy="40" r="20"/><circle cx="884" cy="40" r="13"/></g>
+    <path d="M862 100V46h44v54Z" fill="#B84A3C"/><path d="M854 34h60v16h-60Z" fill="#8E2F28"/>
+    <path d="M414 100 456 62h530l42 38Z" fill="#C4513F"/>
+    <path d="M430 100h582v400H430Z" fill="#FFF6EC"/><path d="M960 100h52v400h-52Z" fill="#F8E0D2"/>
+    <g id="upstairs"><g fill="#7E2A42"><rect x="500" y="122" width="54" height="62" rx="4"/><rect x="888" y="122" width="54" height="62" rx="4"/></g><rect class="lit" x="694" y="122" width="54" height="62" rx="4" fill="url(#lit)"/>
+      <g fill="#3FA146"><path d="M476 122h22v62h-22ZM556 122h22v62h-22ZM670 122h22v62h-22ZM750 122h22v62h-22ZM864 122h22v62h-22ZM944 122h22v62h-22Z"/></g>
+      <path d="M700 184c4-18 14-18 16-4 4-16 16-14 16 4Z" fill="#3FA146"/><path d="M692 184h58v9h-58Z" fill="#C4513F"/></g>
+    <path d="M430 200h582v300H430Z" fill="#DB2C18"/><path d="M960 200h52v300h-52Z" fill="#B32110"/>
+    <text x="721" y="243" text-anchor="middle" class="sign">Chez Basile</text>
+    <path d="M462 318h330v142H462Z" class="glass"/>
+    <g clip-path="url(#vit)">
+      <rect class="lit" x="462" y="318" width="330" height="142" fill="url(#lit)"/>
+      <path d="M476 460v-50c0-66 118-66 118 0v50Z" fill="#C4513F"/><path d="M500 460v-34c0-40 70-40 70 0v34Z" fill="#35080F"/>
+      <path class="fire" d="M512 460c-6-20 10-24 8-38 12 8 10 18 16 20 0-10 8-14 8-22 14 14 18 26 10 40Z" fill="#FF8A1E"/>
+      <path class="fire b" d="M522 460c-2-12 8-14 8-22 10 8 14 14 10 22Z" fill="#FFE08A"/>
+      <g class="toss"><ellipse cx="690" cy="356" rx="30" ry="9" fill="#FFF3DA"/><ellipse cx="690" cy="354" rx="21" ry="5" fill="#F2DBB2"/></g>
+      <use href="#basile" x="650" y="376" width="80" height="100"/>
+      <path d="M600 444h192v16H600Z" fill="#8E3A22"/>
+    </g>
+    <path d="M462 318h330v142H462Z" fill="none" stroke="#fff" stroke-width="8"/>
+    <path d="M848 318h96v182h-96Z" fill="#fff"/><path d="M858 328h76v112h-76Z" class="glass"/><path class="lit" d="M858 328h76v112h-76Z" fill="url(#lit)"/><path d="M858 450h76v42h-76Z" fill="#F3C6CD"/><circle cx="926" cy="462" r="4" fill="#35080F"/>
+    <g class="plaque"><path d="M880 360l16-18 16 18" fill="none" stroke="#35080F" stroke-width="2"/><rect x="866" y="360" width="60" height="26" rx="5" fill="#35080F"/><text x="896" y="378" text-anchor="middle" id="plaque">Ouvert</text></g>
+    <path d="M420 264h602v82H420Z" fill="url(#awn)" transform="translate(0 -12)"/><path d="M420 252h602v9H420Z" fill="#35080F" opacity=".18"/>
+    <g><path d="M470 500l5-34h36l5 34Z" fill="#C4513F"/><path d="M493 466c-26-4-28-26-12-30 0-16 26-16 26 0 16 6 12 28-14 30Z" fill="#3FA146"/><path d="M738 500l5-34h36l5 34Z" fill="#C4513F"/><path d="M761 466c-26-4-28-26-12-30 0-16 26-16 26 0 16 6 12 28-14 30Z" fill="#2F8A3B"/></g>
+    <g class="cat"><path class="tail" d="M608 496c-34 4-34-28-18-32" fill="none" stroke="#35080F" stroke-width="8" stroke-linecap="round"/><path d="M602 500c-2-26 6-38 20-40l-2-18 8 7h10l8-7-1 20c8 8 9 22 8 38Z" fill="#35080F"/><circle cx="629" cy="457" r="2" fill="#FFC72E"/><circle cx="639" cy="457" r="2" fill="#FFC72E"/></g>
+    <g><path d="M1066 500V262c0-26 34-26 34-4" fill="none" stroke="#35080F" stroke-width="8"/><path d="M1080 262h40l8 22h-56Z" fill="#35080F"/><path class="lit" d="M1078 284h44l-8 12h-28Z" fill="#FFE58F"/><path d="M1054 500h24v-16h-24Z" fill="#35080F"/></g>
+    <path d="M0 500h1440v40H0Z" fill="#DB2C18"/><path d="M0 500h1440v7H0Z" fill="#B32110"/>
+    <g class="scoot">
+      <path d="M8 512h132" stroke="#B32110" stroke-width="8" stroke-linecap="round"/>
+      <path d="M26 440h44v36H26Z" fill="#FFC72E"/><path d="M26 440h44v9H26Z" fill="#E39E12"/>
+      <path d="M22 482c4-14 52-12 60-2l10 8h14l-6-54h-10v-8h22l12 74h-26l-6 6H34c-8 0-14-10-12-24Z" fill="#fff"/><path d="M22 494h84l2 12H34c-6 0-10-6-12-12Z" fill="#F3C6CD"/>
+      <path d="M58 478c-4-30 2-46 22-46l16 14 14-6 3 8-20 10-14-8v24l18 10-4 8-24-6Z" fill="#35080F"/>
+      <circle cx="80" cy="416" r="15" fill="#3FA146"/><path d="M66 414a15 15 0 0 1 29 0l4 4H66Z" fill="#DB2C18"/>
+      <g class="roue"><circle cx="40" cy="508" r="13" fill="#35080F"/><path d="M40 499v18M31 508h18" stroke="#FFC6CE" stroke-width="3"/></g><g class="roue"><circle cx="118" cy="508" r="13" fill="#35080F"/><path d="M118 499v18M109 508h18" stroke="#FFC6CE" stroke-width="3"/></g>
+    </g>
+  </svg>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <svg class="big" aria-hidden="true"><use href="#basile"/></svg>
+    <div><p class="bye">Allez, à table !</p>
+      <nav aria-label="Pied de page"><a href="#carte">La carte</a><a href="#compose">Compose la tienne</a><a href="#cuisine">En cuisine</a><a href="#infos">Horaires et adresse</a></nav>
+      <p class="small">Demande-nous la liste des allergènes au comptoir. Site de démonstration : le nom, l’adresse, le téléphone, les horaires et les prix sont des exemples à remplacer.</p></div>
+  </div>
+</footer>
+
+<dialog id="ticket" aria-labelledby="tkT">
+  <div class="paper">
+    <header><h2 id="tkT">Ma commande</h2><button type="button" class="x" id="tkX" aria-label="Fermer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header>
+    <ul id="lines"></ul>
+    <div id="empty"><svg class="masc" aria-hidden="true"><use href="#basile"/></svg><p>Rien pour l’instant. Mon four s’ennuie.</p><a class="btn red" href="#carte" id="toMenu">Voir la carte</a></div>
+    <div id="pay">
+      <p class="total"><span>Total</span><b id="total"></b></p>
+      <label for="slot">Je passe la chercher</label>
+      <select id="slot"></select>
+      <a class="btn red" id="call" href="tel:+33465712345">Appeler le 04 65 71 23 45</a>
+      <button class="btn dark" id="copy" type="button">Copier la commande</button>
+      <p class="small">On prend les commandes par téléphone. Appelle et lis-nous ton ticket, on s’occupe du reste.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/pizza.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
